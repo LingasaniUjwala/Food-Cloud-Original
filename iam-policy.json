@@ -1,0 +1,37 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "FoodDeliveryDynamoDBAccess",
+      "Effect": "Allow",
+      "Action": [
+        "dynamodb:PutItem",
+        "dynamodb:GetItem",
+        "dynamodb:UpdateItem",
+        "dynamodb:DeleteItem",
+        "dynamodb:Scan",
+        "dynamodb:Query",
+        "dynamodb:DescribeTable"
+      ],
+      "Resource": [
+        "arn:aws:dynamodb:*:*:table/FoodDelivery_Users",
+        "arn:aws:dynamodb:*:*:table/FoodDelivery_Users/index/*",
+        "arn:aws:dynamodb:*:*:table/FoodDelivery_Restaurants",
+        "arn:aws:dynamodb:*:*:table/FoodDelivery_Restaurants/index/*",
+        "arn:aws:dynamodb:*:*:table/FoodDelivery_MenuItems",
+        "arn:aws:dynamodb:*:*:table/FoodDelivery_MenuItems/index/*",
+        "arn:aws:dynamodb:*:*:table/FoodDelivery_Orders",
+        "arn:aws:dynamodb:*:*:table/FoodDelivery_Orders/index/*"
+      ]
+    },
+    {
+      "Sid": "FoodDeliverySNSPublish",
+      "Effect": "Allow",
+      "Action": [
+        "sns:Publish",
+        "sns:GetTopicAttributes"
+      ],
+      "Resource": "arn:aws:sns:*:*:FoodDeliveryNotifications"
+    }
+  ]
+}

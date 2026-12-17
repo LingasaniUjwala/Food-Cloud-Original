@@ -1,0 +1,15 @@
+[Unit]
+Description=AWS Food Delivery Platform (Flask + Gunicorn)
+After=network.target
+
+[Service]
+User=ec2-user
+Group=ec2-user
+WorkingDirectory=/home/ec2-user/AWS_Food_Delivery_Project
+EnvironmentFile=/home/ec2-user/AWS_Food_Delivery_Project/.env
+ExecStart=/home/ec2-user/AWS_Food_Delivery_Project/venv/bin/gunicorn --workers 3 --bind 0.0.0.0:5000 app:app
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
